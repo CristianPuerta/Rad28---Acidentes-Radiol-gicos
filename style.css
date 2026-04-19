@@ -1,0 +1,516 @@
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   BODY + FUNDO
+=========================== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #e5ebe6;
+  line-height: 1.7;
+
+  background: url("img/RAD28.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: -1;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+header {
+  text-align: center;
+  padding: 70px 20px 40px 20px;
+}
+
+header h1 {
+  display: inline-block;
+  font-size: 70px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+
+  color: #22c55e;
+
+  text-shadow:
+    0px 2px 0px rgba(0,0,0,0.9),
+    0px 4px 0px rgba(0,0,0,0.8),
+    0px 6px 0px rgba(0,0,0,0.7),
+    0px 8px 0px rgba(0,0,0,0.6),
+    0px 10px 20px rgba(0,0,0,0.9),
+    0px 0px 25px rgba(34, 197, 94, 0.6);
+
+  animation: neonPulse 2.5s infinite alternate;
+}
+
+header p {
+  margin-top: 12px;
+  font-size: 18px;
+  color: #cbd5e1;
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Animação neon do título */
+@keyframes neonPulse {
+  0% {
+    text-shadow:
+      0px 2px 0px rgba(0,0,0,0.9),
+      0px 4px 0px rgba(0,0,0,0.8),
+      0px 6px 0px rgba(0,0,0,0.7),
+      0px 8px 0px rgba(0,0,0,0.6),
+      0px 10px 20px rgba(0,0,0,0.9),
+      0px 0px 20px rgba(34, 197, 94, 0.4);
+  }
+
+  100% {
+    text-shadow:
+      0px 2px 0px rgba(0,0,0,0.9),
+      0px 4px 0px rgba(0,0,0,0.8),
+      0px 6px 0px rgba(0,0,0,0.7),
+      0px 8px 0px rgba(0,0,0,0.6),
+      0px 10px 20px rgba(0,0,0,0.9),
+      0px 0px 45px rgba(34, 197, 94, 0.9);
+  }
+}
+
+/* ===========================
+   NAVBAR BASE
+=========================== */
+/* ===========================
+    NAVBAR BASE
+=========================== */
+nav.navbar {
+  position: -webkit-sticky; /* Suporte para navegadores Safari */
+  position: sticky;         /* Isso faz ela grudar */
+  top: 0;                   /* Importante: define onde ela vai parar (no topo 0) */
+  z-index: 1000;            /* Garante que ela fique na frente de tudo */
+
+  /* REMOVA A LINHA position: relative; DAQUI */
+  
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  padding: 18px 22px;
+  margin: 0 auto 35px auto;
+  max-width: 1050px;
+
+  background: rgba(17, 24, 39, 0.70);
+  border: 2px solid rgba(34, 197, 94, 0.25);
+  border-radius: 22px;
+
+  backdrop-filter: blur(24px);
+  box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.6);
+
+  animation: radiacaoNav 3s infinite;
+}
+
+/* Faixa brilhante passando */
+nav.navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(34, 197, 94, 0.15),
+    rgba(34, 197, 94, 0.55),
+    rgba(34, 197, 94, 0.15),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  animation: faixaRad 4s infinite;
+
+  pointer-events: none; /* ✅ IMPORTANTE: permite clicar nos links */
+}
+
+@keyframes faixaRad {
+  0% { left: -70%; }
+  100% { left: 120%; }
+}
+
+/* Pulso verde no navbar */
+@keyframes radiacaoNav {
+  0% {
+    box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.6),
+                0px 0px 12px rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.25);
+  }
+  50% {
+    box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.6),
+                0px 0px 25px rgba(34, 197, 94, 0.55);
+    border-color: rgba(34, 197, 94, 0.65);
+  }
+  100% {
+    box-shadow: 0px 12px 40px rgba(0, 0, 0, 0.6),
+                0px 0px 12px rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.25);
+  }
+}
+
+/* Barra de cima do mobile */
+.nav-top {
+  display: none;
+}
+
+.logo-mini {
+  font-size: 18px;
+  font-weight: 800;
+  color: #22c55e;
+  display: flex; /* Alinha o ícone e o texto perfeitamente */
+  align-items: center;
+  gap: 8px; /* Dá um espacinho entre o ícone e o texto */
+}
+
+.icon-spin {
+  display: inline-block; /* Necessário para a rotação funcionar */
+  animation: spinIcon 4s linear infinite;
+}
+
+@keyframes spinIcon {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+/* Botão hamburguer */
+.menu-btn {
+  display: none;
+}
+
+/* LINKS (DESKTOP) */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #e5e7eb;
+
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+
+  background: rgba(2, 6, 23, 0.60);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(34, 197, 94, 0.95);
+  color: #020617;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0px 8px 20px rgba(34, 197, 94, 0.35);
+}
+
+.nav-links a:active {
+  transform: scale(0.9);
+  filter: brightness(1.5);
+}
+
+.nav-links a.active {
+  background: rgba(34, 197, 94, 0.95);
+  color: #020617;
+  box-shadow: 0px 8px 22px rgba(34, 197, 94, 0.35);
+}
+
+/* ===========================
+   MAIN
+=========================== */
+main {
+  max-width: 980px;
+  margin: auto;
+  padding: 10px 18px 40px 18px;
+}
+
+/* ===========================
+   CARDS
+=========================== */
+.card {
+  background: rgba(17, 24, 39, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 22px;
+
+  backdrop-filter: blur(12px);
+  box-shadow: 0px 12px 35px rgba(0, 0, 0, 0.55);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.card h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #22c55e;
+}
+
+.card p {
+  font-size: 16px;
+  color: #e2e8f0;
+}
+
+/* ===========================
+   LISTAS
+=========================== */
+ul {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+ul li {
+  margin-bottom: 8px;
+  color: #e2e8f0;
+}
+
+/* ===========================
+   LINKS GERAIS
+=========================== */
+a {
+  color: #22c55e;
+}
+
+a:hover {
+  color: #86efac;
+}
+
+/* ===========================
+   BOTÃO
+=========================== */
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 18px;
+  background: rgba(34, 197, 94, 0.9);
+  color: #0b0f14;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0px 10px 25px rgba(34, 197, 94, 0.25);
+}
+
+.btn:hover {
+  background: rgba(34, 197, 94, 1);
+  transform: scale(1.04);
+}
+
+/* ===========================
+   IMAGENS
+=========================== */
+img {
+  max-width: 100%;
+  border-radius: 14px;
+  margin-top: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===========================
+   VÍDEO RESPONSIVO
+=========================== */
+.video {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin-top: 15px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ===========================
+   RESPONSIVO TABLET
+=========================== */
+@media (max-width: 900px) {
+  header h1 {
+    font-size: 50px;
+  }
+
+  header p {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+
+  nav.navbar {
+    max-width: 95%;
+  }
+
+  main {
+    max-width: 95%;
+  }
+}
+
+/* ===========================
+   RESPONSIVO MOBILE (HAMBURGUER)
+=========================== */
+@media (max-width: 600px) {
+
+  header {
+    padding: 55px 15px 25px 15px;
+  }
+
+  header h1 {
+    font-size: 38px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  nav.navbar {
+    padding: 14px;
+  }
+
+  /* mostra barra superior */
+  .nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 6px 8px;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* botão hamburguer */
+  .menu-btn {
+    display: block;
+    background: rgba(2, 6, 23, 0.7);
+    color: #e5e7eb;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* esconde links */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+  }
+
+  /* abre ao clicar */
+  .nav-links.show {
+    display: flex;
+  }
+
+  /* links em bloco */
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card h2 {
+    font-size: 19px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+  }
+}
+
+/* ===========================
+   RESPONSIVO MUITO PEQUENO
+=========================== */
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 32px;
+  }
+
+  .card h2 {
+    font-size: 17px;
+  }
+}
+
+/* ===========================
+   EFEITO DE POEIRA (PARTÍCULAS)
+=========================== */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Cria os pontinhos verdes */
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.30) 1px, transparent 1px);
+  background-size: 50px 50px;
+  /* Faz a poeira subir lentamente */
+  animation: particleMove 30s linear infinite;
+  pointer-events: none; /* Garante que você consiga clicar nos botões atrás dela */
+  z-index: 0; /* Fica atrás dos cards, mas na frente do fundo preto */
+}
+
+@keyframes particleMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -1000px;
+  }
+}
