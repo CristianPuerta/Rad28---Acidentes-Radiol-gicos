@@ -196,6 +196,51 @@ nav.navbar::before {
   }
 }
 
+/* Botão de Download com Margens */
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    
+ 
+    margin: 40px auto; 
+    
+    padding: 16px 30px;
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+    border: 2px solid #22c55e;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0px 0px 15px rgba(34, 197, 94, 0.2);
+    cursor: pointer;
+    
+    /* Garante que a margem funcione corretamente em elementos <a> */
+    display: flex; 
+    width: fit-content; 
+}
+
+.btn-download:hover {
+    background: #22c55e;
+    color: #020617;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0px 0px 30px rgba(34, 197, 94, 0.6);
+}
+
+/* Mantendo a animação de pulso */
+.btn-download {
+    animation: pulseDownload 2s infinite;
+}
+
+@keyframes pulseDownload {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
 /* Botão hamburguer */
 .menu-btn {
   display: none;
@@ -328,6 +373,82 @@ a:hover {
 .btn:hover {
   background: rgba(34, 197, 94, 1);
   transform: scale(1.04);
+}
+
+
+/* Container do Carrossel */
+.carousel-container {
+  max-width: 600px;      
+  max-height: 400px;
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Esconde as imagens por padrão */
+.carousel-slide {
+  display: none;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 400px;        
+  object-fit: cover;     
+  vertical-align: middle;
+}
+
+/* Legendas */
+.caption {
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Botões Next & Prev */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: #ffcc00;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  user-select: none;
+  background-color: rgba(0,0,0,0.3);
+}
+
+.next { right: 0; border-radius: 3px 0 0 3px; }
+.prev { left: 0; border-radius: 0 3px 3px 0; }
+
+.prev:hover, .next:hover {
+  background-color: #ffcc00;
+  color: #000;
+}
+
+/* Animação Fade */
+.fade {
+  animation-name: fade;
+  animation-duration: 0.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+.prev, .next {
+  z-index: 10; /* Garante que o botão seja clicável */
+  cursor: pointer;
 }
 
 /* ===========================
